@@ -18,11 +18,11 @@ Admin: [![Live Demo](https://img.shields.io/badge/Live_Demo-000000?style=flat-sq
 
 **Viết lời chúc vào thiệp**
 
-[Xem video demo](https://quanglam.vercel.app/assets/projects/project4/video1.mp4)
+![](docs/videos/video1.gif)
 
 **Gửi thiệp chúc cho người thân**
 
-[Xem video demo](https://quanglam.vercel.app/assets/projects/project4/video2.mp4)
+![](docs/videos/video2.gif)
 
 ## Cài đặt môi trường
 
