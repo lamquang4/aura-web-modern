@@ -36,9 +36,10 @@ function SendCardContainer() {
       return;
     }
 
-    const t0 = setTimeout(() => setShowCard(true), 600); // khớp với exit duration của envelope
-    const t1 = setTimeout(() => setIsFlipped(true), 1400); // hiện mặt trước 800ms trước khi lật
-    const t2 = setTimeout(() => setShowButtons(true), 2100); // flip 700ms xong + buffer nhẹ
+    const CARD_APPEAR_DELAY = 600 + 600;
+    const t0 = setTimeout(() => setShowCard(true), CARD_APPEAR_DELAY);
+    const t1 = setTimeout(() => setIsFlipped(true), CARD_APPEAR_DELAY + 900);
+    const t2 = setTimeout(() => setShowButtons(true), CARD_APPEAR_DELAY + 1600);
 
     return () => {
       clearTimeout(t0);
@@ -64,16 +65,17 @@ function SendCardContainer() {
         className="relative h-screen overflow-hidden bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: "url('/assets/bg-design.webp')" }}
       >
-        <Envelope isOpened={isOpened} onOpen={() => handleOpenCard()} />
+        <Envelope isOpened={isOpened} onOpen={handleOpenCard} />
 
         <AnimatePresence>
           {showCard && savedCard && (
             <motion.div
               key="card"
-              className="h-full w-full"
-              initial={{ opacity: 0, scale: 0.92, y: 30 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: [0.4, 0, 0.2, 1] }}
+              className="relative z-10 h-full w-full"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.3, ease: "easeOut" }}
             >
               <CardFlip card={savedCard} isFlipped={isFlipped} />
             </motion.div>
